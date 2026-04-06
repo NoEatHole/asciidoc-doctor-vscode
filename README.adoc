@@ -1,0 +1,133 @@
+= AsciiDoc Doctor
+
+Static analysis tool for large AsciiDoc documentation repositories
+
+== Overview
+
+AsciiDoc Doctor is a CLI + VS Code extension that helps in keeping large documentation repositories clean, consistent, and maintainable.
+
+It detects:
+
+* Broken includes
+* Missing images
+* Dead or orphan anchors
+* Invalid xrefs, including `xref:chapter.adoc#anchor[]`
+* Structural inconsistencies
+
+== Architecture
+
+The project consists of two parts.
+
+=== CLI Python
+
+Responsible for:
+
+* Parsing AsciiDoc files
+* Running static analysis checks
+* Producing structured JSON reports
+
+=== VS Code Extension TypeScript
+
+Responsible for:
+
+* Running CLI on workspace
+* Displaying diagnostics in-editor
+* Providing Quick Fixes
+* Syntax highlighting
+
+== Features
+
+These are the features.
+
+=== Static Analysis
+
+* include:: validation
+* image:: validation
+* Anchor detection
+* Orphan anchor detection
+* xref validation with cross-file anchors
+
+=== Editor Integration
+
+* Inline diagnostics
+* Problems panel integration
+* Auto-run on save (debounced)
+* Quick Fix suggestions
+
+=== Syntax Highlighting
+
+Custom grammar highlights:
+
+* includes
+* images
+* anchors
+* xrefs
+
+== Installation
+
+Follow these steps to get started.
+
+=== CLI
+
+[source,bash]
+----
+pip install asciidoc-doctor
+----
+
+=== VS Code Extension
+
+Install from marketplace or run locally.
+
+[source,bash]
+----
+npm install
+npm run compile
+code .
+----
+
+== Configuration
+
+[source,json]
+----
+{
+  "asciidocDoctor.path": "asciidoc-doctor"
+}
+----
+
+== Usage
+
+Run manually:
+
+* Command Palette → "Scan AsciiDoc Project"
+
+Or enable auto-run:
+
+* Saves trigger automatic scans
+
+== JSON Output Format
+
+[source,json]
+----
+{
+  "version": "1.0",
+  "issues": [
+    {
+      "type": "missing_include",
+      "message": "Missing include: auth.adoc",
+      "severity": "error",
+      "file": "docs/api.adoc",
+      "range": {
+        "start": { "line": 2, "character": 0 },
+        "end": { "line": 2, "character": 20 }
+      }
+    }
+  ]
+}
+----
+
+== Future Improvements
+
+* Dependency graph visualization
+* Auto-fix engine (safe transformations)
+* LSP migration for real-time linting
+* Markdown cross-import support

@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "issues": [
+    {
+      "type": "missing_include",
+      "message": "Missing include: auth.adoc",
+      "severity": "error",
+      "file": "docs/api.adoc",
+      "range": {
+        "start": { "line": 3, "character": 0 },
+        "end": { "line": 3, "character": 22 }
+      }
+    }
+  ]
+}

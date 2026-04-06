@@ -1,0 +1,44 @@
+{
+  "scopeName": "text.asciidoc.doctor",
+  "name": "AsciiDoc Doctor",
+  "patterns": [
+    { "include": "#includes" },
+    { "include": "#images" },
+    { "include": "#anchors" },
+    { "include": "#xrefs" }
+  ],
+  "repository": {
+    "includes": {
+      "patterns": [
+        {
+          "name": "keyword.control.include.asciidoc",
+          "match": "include::[^\\[]+\\["
+        }
+      ]
+    },
+    "images": {
+      "patterns": [
+        {
+          "name": "support.function.image.asciidoc",
+          "match": "image::[^\\[]+\\["
+        }
+      ]
+    },
+    "anchors": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.anchor.asciidoc",
+          "match": "\\[\\[[^\\]]+\\]\\]"
+        }
+      ]
+    },
+    "xrefs": {
+      "patterns": [
+        {
+          "name": "keyword.other.xref.asciidoc",
+          "match": "xref:[^\\[]+\\["
+        }
+      ]
+    }
+  }
+}

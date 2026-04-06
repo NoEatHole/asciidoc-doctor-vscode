@@ -1,0 +1,73 @@
+{
+  "name": "asciidoc-doctor",
+  "displayName": "AsciiDoc Doctor",
+  "description": "Lint, validate and improve large AsciiDoc documentation repositories",
+  "version": "0.1.0",
+  "publisher": "NoEatHole",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:asciidoc",
+    "onCommand:asciidocDoctor.scan",
+    "workspaceContains:**/*.adoc"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "asciidocDoctor.scan",
+        "title": "AsciiDoc Doctor: Scan Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "AsciiDoc Doctor",
+      "properties": {
+        "asciidocDoctor.cliPath": {
+          "type": "string",
+          "default": "asciidoc-doctor",
+          "description": "Path to AsciiDoc Doctor CLI"
+        },
+        "asciidocDoctor.autoRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run analysis automatically on save"
+        },
+        "asciidocDoctor.debounceMs": {
+          "type": "number",
+          "default": 800,
+          "description": "Debounce delay for auto-run (ms)"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "asciidoc",
+        "aliases": ["AsciiDoc", "asciidoc"],
+        "extensions": [".adoc"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "asciidoc",
+        "scopeName": "text.asciidoc.doctor",
+        "path": "./syntaxes/asciidoc.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0"
+  }
+}
